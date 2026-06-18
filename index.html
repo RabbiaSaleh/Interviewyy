@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&family=Space+Grotesk%3Awght%40400%3B500%3B700&family=Orbitron%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stitch Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .glow-effect {
+          box-shadow: 0 0 15px 5px rgba(96, 165, 250, 0.5), 0 0 30px 10px rgba(96, 165, 250, 0.3);
+        }
+        .futuristic-bg {
+          background:
+            radial-gradient(ellipse at center, rgba(17, 24, 39, 0) 0%, #111827 90%),
+            linear-gradient(135deg, #0c0c1e 0%, #1a1a3a 25%, #2a2a55 50%, #1a1a3a 75%, #0c0c1e 100%);
+        }
+        .animated-gradient-text {
+          background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899, #F59E0B, #3B82F6);
+          background-size: 400% 400%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: gradient-animation 10s ease infinite;
+        }
+        @keyframes gradient-animation {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+        .circuit-board-bg {
+          background-image:
+            linear-gradient(rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.98) 100%),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%233B82F6' fill-opacity='0.1'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h16v9h1v-9h9v9h1v-9h9v9h1v-9h9v9h1v-9h9v9h1v-9h9v9h1v-9h9v9h1v-9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-10 0v-9h-1v9h1zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+          background-blend-mode: overlay, normal;
+        }
+        .hero-section::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background:
+            radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+          mix-blend-mode: screen;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .card-hover-effect {
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card-hover-effect:hover {
+          transform: translateY(-8px) scale(1.03);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(96, 165, 250, 0.4);
+          border-color: #60A5FA;
+        }
+        .button-hover-effect:hover {
+          box-shadow: 0 0 20px 5px rgba(59, 130, 246, 0.6);
+          transform: translateY(-2px);
+        }
+        .star {
+          color: #FBBF24;
+          filter: drop-shadow(0 0 4px #FBBF24ad);
+          font-size: 1.35rem;
+          display: inline-block;
+          animation: star-pop 0.8s cubic-bezier(.61,1.56,.45,.84);
+        }
+        @keyframes star-pop {
+          0% { transform: scale(0.7); opacity: 0.2;}
+          60% { transform: scale(1.2); opacity: 1; }
+          100% { transform: scale(1); }
+        }
+        /* Override Bootstrap defaults to maintain Tailwind styling */
+        body {
+            font-family: "Orbitron", "Space Grotesk", "Noto Sans", sans-serif;
+        }
+        .navbar {
+            background: rgba(15, 23, 42, 0.3) !important;
+            backdrop-filter: blur(12px) !important;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5) !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+        }
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+        .nav-link {
+            color: #E0E7FF !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s duration-300;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60A5FA;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .nav-link:hover {
+            color: #60A5FA !important;
+        }
+        .hero-section {
+            min-height: 580px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .hero-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.2;
+            letter-spacing: -0.015em;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+        }
+        .hero-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.125rem;
+            color: #E0E7FF;
+            margin-bottom: 1.5rem;
+            max-width: 720px;
+        }
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            background: rgba(51, 65, 85, 0.5);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(96, 165, 250, 0.4);
+            border-color: #60A5FA;
+        }
+        .feature-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+        }
+        .feature-card p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            color: #BDCDDB;
+        }
+        .review-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            background: rgba(51, 65, 85, 0.7);
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .review-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(-8px) scale(1.03);
+            border-color: #60A5FA;
+        }
+        .review-card img {
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            border: 2px solid #60A5FA;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+        .review-card .stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.25rem;
+            margin: 0.5rem 0;
+        }
+        .review-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #E0E7FF;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        .review-card p {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #BDCDDB;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .practice-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            background: rgba(30, 41, 59, 0.7);
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .practice-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .practice-card-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .practice-card-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            transition: background 0.3s ease;
+        }
+        .practice-card:hover .practice-card-image::after {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .practice-card-content {
+            padding: 1rem;
+        }
+        .practice-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .practice-card p {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #BDCDDB;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(to right, #3B82F6, #6366F1) !important;
+            border: 1px solid transparent !important;
+            color: white !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-primary-custom:hover {
+            background: linear-gradient(to right, #2563EB, #4F46E5) !important;
+            box-shadow: 0 0 20px 5px rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
+            border-color: #60A5FA !important;
+        }
+        .btn-gradient-purple {
+            background: linear-gradient(to right, #A855F7, #EC4899) !important;
+            border: 1px solid transparent !important;
+            color: white !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient-purple:hover {
+            background: linear-gradient(to right, #9333EA, #DB2777) !important;
+            box-shadow: 0 0 20px 5px rgba(168, 85, 247, 0.5);
+            transform: translateY(-2px);
+            border-color: #A855F7 !important;
+        }
+        .section-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.033em;
+            margin-bottom: 1rem;
+        }
+        @media (min-width: 768px) {
+            .section-heading {
+                font-size: 2.25rem;
+            }
+        }
+        .section-subheading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.125rem;
+            color: #BDCDDB;
+            margin-bottom: 1.5rem;
+        }
+        .section-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            padding: 1rem;
+            margin: 2.5rem 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .section-bg-light {
+            background: rgba(51, 65, 85, 0.6);
+            border-radius: 1rem;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .section-bg-dark {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 1rem;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .footer-container {
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .footer-link {
+            color: #BDCDDB;
+            font-size: 0.95rem;
+            font-weight: 400;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #60A5FA;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        .footer-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .footer-link:hover {
+            color: #60A5FA;
+        }
+        .footer-copyright {
+            color: #64748B;
+            font-size: 0.95rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        @media (max-width: 576px) {
+            .hero-section {
+                min-height: 400px;
+            }
+            .hero-section h1 {
+                font-size: 1.875rem;
+            }
+            .section-heading {
+                font-size: 1.5rem;
+            }
+            .feature-grid, .review-grid, .practice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="futuristic-bg">
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-md sticky-top">
+        <div class="container-fluid px-4 px-md-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#" style="color: #60A5FA;">
+                <div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+                        <circle class="opacity-50" cx="24" cy="24" fill="#0F172A" r="12"></circle>
+                        <path class="opacity-75" d="M24 12 V36 M12 24 H36" stroke="#60A5FA" stroke-width="2" style="animation: spin 3s linear infinite; transform-origin: center;"></path>
+                    </svg>
+                </div>
+                <span class="text-white">Interviewy</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="color: #60A5FA;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto d-flex align-items-center gap-3 gap-md-4">
+                    <ul class="navbar-nav d-flex gap-3 gap-md-4">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/home.html">Home</a>
+                        </li>
+                    </ul>
+                    <a href="/home.html" class="btn btn-primary-custom">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid px-4 px-md-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="hero-section circuit-board-bg">
+                    <div class="text-center z-1" style="position: relative; z-index: 10;">
+                        <h1 class="text-white mb-4">
+                            Ace Your Next Interview with <span class="animated-gradient-text">Interviewy</span>
+                        </h1>
+                        <h2 class="text-white-50 mb-5" style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; max-width: 720px; margin-left: auto; margin-right: auto;">
+                            Prepare for your dream job with our AI-powered interview preparation chatbot. Get personalized feedback and practice with realistic interview simulations.
+                        </h2>
+                        <a href="/home.html" class="btn btn-primary-custom btn-lg" style="min-width: 200px;">Get Started Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container-fluid px-4 px-md-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="text-center mb-5">
+                    <h1 class="section-heading text-white">How <span class="animated-gradient-text">Interviewy</span> Helps You Succeed</h1>
+                    <p class="section-subheading">Our chatbot provides a comprehensive interview preparation experience, covering various aspects of the interview process with cutting-edge AI.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card">
+                        <div style="color: #60A5FA; margin-bottom: 0.5rem;">
+                            <svg fill="currentColor" height="36px" viewBox="0 0 256 256" width="36px" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-28,16v24H120V152ZM80,164a12,12,0,0,1,12-12h12v24H92A12,12,0,0,1,80,164Zm84,12H152V152h12a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card h">AI-Powered Simulations</h3>
+                        <p class="feature-card p">Practice with realistic interview simulations tailored to your industry and role. Our AI adapts to your performance, providing a dynamic and challenging experience.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card">
+                        <div style="color: #60A5FA; margin-bottom: 0.5rem;">
+                            <svg fill="currentColor" height="36px" viewBox="0 0 256 256" width="36px" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.59-37h56.32l29.59,37a8,8,0,1,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176ZM104,120v24a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm32-16v40a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v56a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card h">Personalized Feedback</h3>
+                        <p class="feature-card p">Receive detailed feedback on your answers, including areas for improvement and suggestions for better responses. Track your progress and identify your strengths and weaknesses.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card">
+                        <div style="color: #60A5FA; margin-bottom: 0.5rem;">
+                            <svg fill="currentColor" height="36px" viewBox="0 0 256 256" width="36px" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card h">Expert Guidance</h3>
+                        <p class="feature-card p">Access expert tips and guidance on common interview questions, behavioral questions, and technical assessments. Learn how to effectively communicate your skills and experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="container-fluid px-4 px-md-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="section-bg-light mb-5">
+                    <div class="text-center mb-5">
+                        <h1 class="section-heading text-white">What Our <span class="animated-gradient-text">Customers Say</span></h1>
+                        <p class="section-subheading">Hear from some of the users who have transformed their interview game with Interviewy!</p>
+                    </div>
+
+                    <div class="review-grid">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <img src="https://images.pexels.com/photos/1707828/pexels-photo-1707828.jpeg?auto=compress&w=200&h=200&fit=crop" alt="Ayesha K">
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <h4>Ayesha K.</h4>
+                            <p>"Interviewy felt just like a real interview! The feedback was so spot on that I landed my first job within two weeks. Highly recommend for anyone who wants to practice in a safe space."</p>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&w=200&h=200&fit=crop" alt="Shoaib H">
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <h4>Shoaib H.</h4>
+                            <p>"The behavioral questions library is a lifesaver! Practicing with Interviewy gave me the confidence I needed, and the AI really adapts to your answers."</p>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="review-card">
+                            <img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=200&h=200&fit=crop" alt="Mahnoor R">
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                            <h4>Mahnoor R.</h4>
+                            <p>"The technical challenges helped me brush up my coding skills. The interface is fun and futuristic, and I loved the instant feedback!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Practice Section -->
+    <div class="container-fluid px-4 px-md-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="section-bg-dark mb-5">
+                    <div class="text-center mb-5">
+                        <h1 class="section-heading text-white">Practice Makes <span class="animated-gradient-text">Perfect</span></h1>
+                        <p class="section-subheading">Our chatbot offers a variety of practice scenarios to help you build confidence and improve your interview skills.</p>
+                    </div>
+
+                    <div class="practice-grid">
+                        <!-- Practice 1 -->
+                        <div class="practice-card">
+                            <div class="practice-card-image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVA_xX56-Rc3feoaepUuQsE62Wsmo2dP0jgr0Ml6Cl2ezfnV0yBYbxjOHZxwqFO3OUjScm6vIKUqDBJblloULxERMIax6Ut3jVjs9C8rzgTg1w5PKkwtnwwjL8svXgiorBIQRWzmCO9KQ4W4FKdV4CiWUTADeqQ9RZMOmYpl4uHy0fe5WbvMLNjkOB9c1YjJJA57ClJ9-puV4vPhpVWhKSJyPVGDBqXte_P0LOQ5TjtQSedQj-ngKvitbhiNJrbp3Sd8qDZ5ezzGo");'></div>
+                            <div class="practice-card-content">
+                                <h4>Mock Interviews</h4>
+                                <p>Simulate real interview environments with our mock interview feature. Practice answering common interview questions and receive instant feedback on your performance.</p>
+                            </div>
+                        </div>
+
+                        <!-- Practice 2 -->
+                        <div class="practice-card">
+                            <div class="practice-card-image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgWXIzxa7tNJemb4zpiWwbnKi9ZDUFmUKOVdEIIT0r95y4dQPRuEfuh852sgo-X6g7pkp5FYCIxG3eDCBN-y6syT9hYIgm7TQRhWAdZB_MC-b_1nfXf1J91G8BNjB0vvLP6Yy6br-665u80cKjjdi-2AnnZ9xtliSOzjF6d1ypbKt8K3l7QdshKRv_CnZzexRBHu96c21V2yq8xXEl-FHIdYDLJy-Jma5BFwNYiiCmZlnQ2Z60Xx1wfpp5EBoxDOkKEQeKfDm_EOg");'></div>
+                            <div class="practice-card-content">
+                                <h4>Behavioral Questions</h4>
+                                <p>Prepare for behavioral questions with our extensive library of questions and sample answers. Learn how to effectively showcase your skills and experience.</p>
+                            </div>
+                        </div>
+
+                        <!-- Practice 3 -->
+                        <div class="practice-card">
+                            <div class="practice-card-image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAOf3F2s31pnj7IYqhIcn6x9B40ZGL-xrfZeW-9SsGi2sdEVyCtdVOTMZPYiP8ULs-T9VKf5N_JAtnuivHMW6N7QXufV17P_gwazp86pJOSPM7EhFSly0UhbvTeWT3oJo9O-eyTQ5VdFwY8b_36uQg9qqn9TB-OlTcVy0098q7aKYaHWUBcLu-joGOcH-B3gccIONpMzSCsJ_gCGAAmE4mkVj-Js04WdZ5cHaQoRHGSX9prT_jjWoNPQkkDETgeNl6iarX414hArOE");'></div>
+                            <div class="practice-card-content">
+                                <h4>Technical Assessments</h4>
+                                <p>Sharpen your technical skills with our technical assessment feature. Practice coding challenges and receive feedback on your solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="container-fluid px-4 px-md-5 py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="text-center">
+                    <h1 class="section-heading text-white mb-3">Ready to Land Your <span class="animated-gradient-text">Dream Job?</span></h1>
+                    <p class="section-subheading mb-5">Start practicing with Interviewy today and take the first step towards a successful career.</p>
+                    <a href="/home.html" class="btn btn-gradient-purple btn-lg" style="min-width: 200px;">Get Started for Free</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top mt-5" style="border-top-color: rgba(51, 65, 85, 0.5) !important; background: rgba(15, 23, 42, 0.3); backdrop-filter: blur(12px);">
+        <div class="container-fluid px-4 px-md-5">
+            <div class="footer-container">
+                <div class="footer-links">
+                    <a href="/home.html" class="footer-link">Home</a>
+                </div>
+                <p class="footer-copyright">© 2024 Interviewy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
